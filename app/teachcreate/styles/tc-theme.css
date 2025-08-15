@@ -1,0 +1,132 @@
+:root {}
+.tc {
+  --tc-color-primary: #4f46e5;
+  --tc-color-secondary: #f59e0b;
+  --tc-bg-light: #f9fafb;
+  --tc-text-dark: #111827;
+  --tc-accent: #e5e7eb;
+  --tc-success: #10b981;
+  --tc-error: #ef4444;
+
+  --tc-radius: 14px;
+  --tc-shadow: 0 8px 24px rgba(17, 24, 39, 0.08);
+  --tc-shadow-hover: 0 12px 28px rgba(17, 24, 39, 0.12);
+
+  --tc-header-height: 72px;
+}
+
+/* Typography */
+.tc h1, .tc .tc-h1 { font-family: 'Poppins', Inter, system-ui, sans-serif; font-weight: 700; color: var(--tc-text-dark); }
+.tc h2, .tc .tc-h2 { font-family: 'Poppins', Inter, system-ui, sans-serif; font-weight: 700; color: var(--tc-text-dark); }
+.tc, .tc * { font-family: Inter, system-ui, sans-serif; color: var(--tc-text-dark); }
+
+/* Cards and hover effects */
+.tc .tc-card {
+  background: white;
+  border-radius: var(--tc-radius);
+  box-shadow: var(--tc-shadow);
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+.tc .tc-card:hover { transform: translateY(-2px); box-shadow: var(--tc-shadow-hover); }
+
+.tc .tc-pill {
+  border-radius: 9999px;
+  background: var(--tc-accent);
+  padding: 6px 12px;
+  font-size: 12px;
+}
+.tc .tc-pill.active {
+  background: var(--tc-color-primary);
+  color: #fff;
+  border: 1px solid var(--tc-color-primary);
+}
+
+/* Tags and thumbnails used in modal */
+.tc .tc-tag { background: #eef2ff; color: #3730a3; border: 1px solid #c7d2fe; border-radius: 9999px; padding: 4px 10px; font-weight: 600; font-size: 12px; }
+.tc .tc-thumb { width: 100%; height: 86px; object-fit: cover; border-radius: 12px; }
+.tc .tc-section-title { font-weight: 700; margin-bottom: 8px; }
+
+/* Buttons */
+.tc .tc-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-weight: 600;
+  transition: transform 120ms ease, box-shadow 120ms ease, background-color 120ms ease, color 120ms ease;
+}
+.tc .tc-btn:hover { transform: translateY(-1px); box-shadow: var(--tc-shadow-hover); }
+.tc .tc-btn.primary { background: var(--tc-color-primary); color: white; }
+.tc .tc-btn.secondary { background: white; color: var(--tc-color-secondary); border: 1px solid var(--tc-color-secondary); }
+.tc .tc-btn.ghost { background: transparent; color: var(--tc-text-dark); }
+
+/* Header */
+.tc .tc-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  height: var(--tc-header-height);
+  background: rgba(255,255,255,0.8);
+  -webkit-backdrop-filter: saturate(1.2) blur(8px);
+  backdrop-filter: saturate(1.2) blur(8px);
+  border-bottom: 1px solid rgba(17, 24, 39, 0.06);
+}
+
+/* Utilities */
+.tc .tc-container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+.tc .tc-muted { color: #6b7280; }
+.tc .tc-badge { background: white; border: 1px solid var(--tc-accent); border-radius: 10px; padding: 4px 8px; font-weight: 600; }
+.tc .tc-price { background: white; border-radius: 9999px; padding: 4px 10px; border: 1px solid var(--tc-accent); font-weight: 700; }
+.tc .tc-divider { height: 1px; background: var(--tc-accent); }
+
+/* Overlay gradient for legibility on media */
+.tc .tc-overlay-gradient {
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,0) 55%, rgba(0,0,0,0.18) 75%, rgba(0,0,0,0.28) 100%);
+  pointer-events: none;
+}
+
+/* Hover overlay helpers for product cards */
+.tc .tc-hover-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+.tc article:hover .tc-hover-overlay { opacity: 1; }
+
+.tc .tc-hover-hint {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  background: rgba(0,0,0,0.7);
+  color: white;
+  padding: 4px 8px;
+  border-radius: 9999px;
+  font-size: 11px;
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+.tc article:hover .tc-hover-hint { opacity: 1; }
+
+/* Line clamp utilities */
+.tc .tc-clamp-1 { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.tc .tc-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* Skeletons */
+.tc .tc-skeleton { position: relative; overflow: hidden; background: #f1f5f9; border-radius: 10px; }
+.tc .tc-skeleton::after {
+  content: "";
+  position: absolute; inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
+  animation: tc-shimmer 1.4s infinite;
+}
+@keyframes tc-shimmer { 100% { transform: translateX(100%); } }
+
+
